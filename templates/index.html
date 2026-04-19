@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+
+<body>
+
+    <div class="register_page">
+        <div class="form">
+
+            <h2>House Price Prediction</h2>
+
+            <form action="/predict" method="POST">
+
+                Living Area (sqft): 
+                <input type="number" name="GrLivArea" required>
+
+                Bedrooms: 
+                <input type="number" name="BedroomAbvGr" required>
+
+                Bathrooms: 
+                <input type="number" name="FullBath" required>
+
+                Overall Quality (1-10): 
+                <input type="number" name="OverallQual" required>
+
+                Year Built: 
+                <input type="number" name="YearBuilt" required>
+
+                <input type="submit" value="Predict" class="submit">
+
+            </form>
+
+            {% if data %}
+            <div class="result">
+                Predicted Price: {{data}}
+            </div>
+            {% endif %}
+
+            {% if category %}
+            <div class="result">
+                Category: {{category}}
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>

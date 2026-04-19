@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large models / outputs
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+category_model.pkl
+price_model.pkl
+
+# Logs
+logs/
+*.log
