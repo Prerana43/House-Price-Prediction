@@ -14,7 +14,6 @@ df = pd.read_csv("house_data.csv")
 
 print(df.head())
 
-# LOAD DATA
 
 df = pd.read_csv("house_data.csv")
 
@@ -27,14 +26,12 @@ X = df[['GrLivArea', 'BedroomAbvGr', 'FullBath',
         'OverallQual', 'YearBuilt']]
 y = df['SalePrice']
 
-# TRAIN TEST SPLIT
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
 
 
-# PRICE MODELS (ENSEMBLE)
 
 lr = LinearRegression()
 dt = DecisionTreeRegressor(random_state=42)
@@ -46,29 +43,25 @@ ensemble = VotingRegressor([
     ('rf', rf)
 ])
 
-# Train models
 lr.fit(X_train, y_train)
 dt.fit(X_train, y_train)
 rf.fit(X_train, y_train)
 ensemble.fit(X_train, y_train)
 
-# Predictions
 pred_lr = lr.predict(X_test)
 pred_dt = dt.predict(X_test)
 pred_rf = rf.predict(X_test)
 pred_en = ensemble.predict(X_test)
 
-# Evaluation
 print("----- PRICE MODEL -----")
 print("Linear R2:", r2_score(y_test, pred_lr))
 print("Decision Tree R2:", r2_score(y_test, pred_dt))
 print("Random Forest R2:", r2_score(y_test, pred_rf))
 print("Ensemble R2:", r2_score(y_test, pred_en))
 
-# Save ensemble model (best choice for app)
 pickle.dump(ensemble, open('price_model.pkl', 'wb'))
 
-#  CATEGORY MODEL (ENSEMBLE CLASSIFIER)
+
 
 df['price_category'] = np.where(df['SalePrice'] < 150000, 0,
                         np.where(df['SalePrice'] < 300000, 1, 2))
@@ -89,29 +82,25 @@ ensemble_clf = VotingClassifier([
     ('rf', clf_rf)
 ], voting='hard')
 
-# Train classifiers
 clf_lr.fit(X_train2, y_train2)
 clf_dt.fit(X_train2, y_train2)
 clf_rf.fit(X_train2, y_train2)
 ensemble_clf.fit(X_train2, y_train2)
 
-# Predictions
+
 pred_c_lr = clf_lr.predict(X_test2)
 pred_c_dt = clf_dt.predict(X_test2)
 pred_c_rf = clf_rf.predict(X_test2)
 pred_c_en = ensemble_clf.predict(X_test2)
 
-# Evaluation
 print("\n----- CATEGORY MODEL -----")
 print("Linear Accuracy:", accuracy_score(y_test2, pred_c_lr))
 print("Decision Tree Accuracy:", accuracy_score(y_test2, pred_c_dt))
 print("Random Forest Accuracy:", accuracy_score(y_test2, pred_c_rf))
 print("Ensemble Accuracy:", accuracy_score(y_test2, pred_c_en))
 
-# Save classifier
 pickle.dump(ensemble_clf, open('category_model.pkl', 'wb'))
 
-#  GRAPHS (ALL MODELS)
 
 
 plt.figure(figsize=(10, 8))
